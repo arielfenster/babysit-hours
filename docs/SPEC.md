@@ -32,6 +32,7 @@ This file records **what** the app does and the decisions already made.
 | Backup | Manual: download a JSON backup file and restore from it |
 | Export | A PNG image listing every day (date, times, hours), the expenses, and the totals. Shared through the phone's share sheet, downloaded on desktop |
 | Hosting | Free static host with HTTPS (GitHub Pages). Needed for the service worker, not for a backend |
+| Styling | Tailwind CSS v4 **browser build**, pinned to an exact version and **saved in the repo** under `vendor/`. No CDN at runtime, no build step |
 | Install | Installable PWA (manifest and service worker), works offline |
 | Time display | Plain `14:00-18:30` (inside an LTR-isolated element so it doesn't flip) |
 
@@ -136,7 +137,8 @@ From top to bottom:
 - Works from 320px wide up to desktop (content max width about 640px, centered)
 - Respect the iPhone safe areas (`env(safe-area-inset-*)`) in the installed app
 - Proposed palette: background `#f6f4ef`, primary green `#2f6f5e`, accent terracotta
-  `#b8502a` (send button only), danger `#b3261e`
+  `#b8502a` (send button only), danger `#b3261e`. Define these once as Tailwind
+  theme variables (`@theme`), not as arbitrary values repeated in classes
 
 ## Out of scope
 

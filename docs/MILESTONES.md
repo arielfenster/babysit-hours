@@ -23,16 +23,21 @@ and a review.
 **Goal:** an empty page with the right foundations, under git, served locally.
 
 ### Tasks
-- [ ] `git init`, and a `.gitignore` (at least `.DS_Store`)
-- [ ] `index.html`, `styles.css`, `app.js`
-- [ ] `<html lang="he" dir="rtl">`
-- [ ] Viewport meta, including `viewport-fit=cover` (needed later for the iPhone safe areas)
-- [ ] `<title>` with the app name
-- [ ] Stylesheet linked. Script loaded so it runs after the page is parsed (`defer`, or at the end of `<body>`)
-- [ ] One visible heading
-- [ ] Serve it locally: `python3 -m http.server 8000`, `npx serve .`, or VS Code Live Server
-- [ ] `CLAUDE.md` in the root: the working agreement above, plus links to `docs/SPEC.md` and `docs/MILESTONES.md`
-- [ ] First commit
+- [x] `git init`, and a `.gitignore` (at least `.DS_Store`)
+- [x] `index.html`, `app.js`
+- [x] Tailwind browser build saved in the repo, with the exact version in the file name
+  (for example `vendor/tailwindcss-browser-4.x.y.js`). Get the exact version by opening the
+  `@4` address on jsDelivr once and noting which version it resolves to
+- [x] `<html lang="he" dir="rtl">`
+- [x] Viewport meta, including `viewport-fit=cover` (needed later for the iPhone safe areas)
+- [x] `<title>` with the app name
+- [x] Tailwind loaded from `vendor/` with a **relative path** (no CDN address left in `index.html`),
+  in `<head>` and **without** `defer`, so styles exist before the page first paints
+- [x] `app.js` loaded so it runs after the page is parsed (`defer`, or at the end of `<body>`)
+- [x] One visible heading
+- [x] Serve it locally: `python3 -m http.server 8000`, `npx serve .`, or VS Code Live Server
+- [x] `CLAUDE.md` in the root: the working agreement above, plus links to `docs/SPEC.md` and `docs/MILESTONES.md`
+- [x] First commit
 
 ### Done when
 - [ ] `http://localhost:8000` shows the heading, right-aligned
@@ -44,11 +49,14 @@ Opening the page on your phone through your computer's network address
 `localhost` nor HTTPS, so **service workers won't register there.** You'll test
 installing the app on a phone after deploying, in milestone 7.
 
+Tailwind's reset (preflight) removes default heading sizes and margins, so an `<h1>`
+looks like body text until you give it classes. That's expected.
+
 ---
 
 ## Milestone 1: static main screen
 
-**Goal:** the main screen from the spec, in HTML and CSS only, filled with
+**Goal:** the main screen from the spec, in HTML and Tailwind classes only, filled with
 hard-coded sample data. No JavaScript behaviour yet.
 
 ### Tasks
@@ -58,11 +66,15 @@ hard-coded sample data. No JavaScript behaviour yet.
 - [ ] Work days list with 3–4 sample rows, and expenses list with 2 rows
 - [ ] Empty-state sentences (you can hide them for now)
 - [ ] `שליחת סיכום החודש` button, `הגדרות` link
-- [ ] CSS custom properties (`:root { --primary: … }`) for colors, radius, and spacing
+- [ ] Theme variables for the palette (and any custom sizes) in a `<style type="text/tailwindcss">`
+  block with `@theme`, so you write `bg-primary`, not `bg-[#2f6f5e]` everywhere
+- [ ] Repeated button styles kept in one place: a small `@layer components` rule, or a
+  consistent class list you reuse. Don't let five slightly different buttons appear
 
 ### Concepts
-- **Logical CSS properties.** Prefer `margin-inline-start`, `padding-inline`,
-  `text-align: start` over `left` and `right`. They follow `dir="rtl"` automatically.
+- **Logical utilities.** Use `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`,
+  `text-start`, and `text-end` instead of `ml-*`, `mr-*`, `left-*`, `right-*`, `text-left`, and `text-right`.
+  They follow `dir="rtl"` automatically. Tailwind's `rtl:` and `ltr:` variants exist for the rare exception.
 - **Flexbox in RTL.** The first child sits on the **right**. Check your header.
 - **Mixed-direction text.** `14:00-18:30` inside Hebrew text can display in the wrong order.
   Wrap it in `<bdi dir="ltr">` or a `<span dir="ltr">` (which also isolates it).
@@ -295,6 +307,8 @@ You now know everything the real export needs.
 - [ ] iOS meta tags (`apple-mobile-web-app-title`, etc.) and `theme-color`
 - [ ] `sw.js`: cache the app files on `install`, delete old caches on `activate`,
   serve from cache on `fetch`
+- [ ] Include the `vendor/` Tailwind file in the service worker's cache list. Without
+  it the offline app opens unstyled
 - [ ] Register the service worker from `app.js` (feature-detect it)
 - [ ] Deploy to GitHub Pages
 - [ ] Install it on her phone and on yours
@@ -307,6 +321,12 @@ You now know everything the real export needs.
   write it down in `CLAUDE.md` or a README. You'll forget otherwise.
 - **Paths.** GitHub Pages serves from `/babysit-hours/`, not `/`. Use relative paths
   (`./app.js`) everywhere, including the manifest and the service worker's cache list.
+- **Tailwind at startup.** The browser build generates CSS every time the app opens.
+  On her phone, check how long the first paint takes and whether unstyled content
+  flashes. If it's bad, the fallback is generating a static CSS file with the Tailwind
+  CLI. Your classes stay the same.
+- **Upgrading Tailwind** means replacing the `vendor/` file (new version in the name),
+  updating `index.html` and the cache list, and bumping the cache name.
 - **iOS install** is done through Safari → Share → "הוספה למסך הבית". There's no install
   prompt. Plan to show her once.
 
