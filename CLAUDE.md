@@ -2,16 +2,24 @@
 
 A Hebrew, right-to-left web app for one elderly babysitter: she records each day's
 start and end time and her expenses, sees what she's owed for the month, and sends
-a summary image to the family. Plain HTML, Tailwind v4 (standalone CLI, no Node)
+a summary image to the family. Plain HTML, Tailwind v4 (built with the Node CLI)
 and vanilla JavaScript. Data stays in `localStorage`. Installable PWA on GitHub Pages.
+
+## Layout
+
+- `index.html`: the single page (repo root)
+- `src/app.js`: the app's JavaScript
+- `src/input.css`: Tailwind source (`@import "tailwindcss";` plus the `@theme` palette)
+- `dist/output.css`: the built CSS that `index.html` links. **It is committed**, because GitHub Pages doesn't build
+- `docs/`: spec and milestones
 
 ## Styles build
 
-- Source: `src/input.css` (`@import "tailwindcss";` plus the `@theme` palette)
-- Output: `styles.css` in the repo root. **It is committed**, because GitHub Pages doesn't build
-- Develop: `tailwindcss -i src/input.css -o styles.css --watch`, alongside Live Server
-- Deploy: `tailwindcss -i src/input.css -o styles.css --minify`, then commit
-- The CLI binary is not in git. Version: _(fill in)_
+- Tailwind `tailwindcss` and `@tailwindcss/cli` 4.3.5, installed as npm packages.
+  `package-lock.json` is committed and pins the exact version. Use `npm ci` on a new machine
+- Develop: `npm run watch`, alongside Live Server
+- Deploy: `npm run build` (minified), then commit `dist/output.css`
+- Node is only a build tool. Nothing from `node_modules` is loaded by the app
 - Classes set from JavaScript must be written as whole strings, or the CLI won't find them
 
 - **What the app does and every decision made:** [docs/SPEC.md](docs/SPEC.md)
@@ -24,8 +32,8 @@ so the docs get fixed.
 
 The developer is building this app to learn. They write all the app code.
 
-- **Don't write or edit app code** (`index.html`, `app.js`, `sw.js`, `manifest.json`,
-  styles, icons, tests) unless the developer explicitly asks for that specific change.
+- **Don't write or edit app code** (`index.html`, `src/`, `dist/`, `sw.js`, `manifest.json`,
+  `package.json`, icons, tests) unless the developer explicitly asks for that specific change.
   "Review", "check", and "what's wrong" are not requests to fix.
 - **Docs are different.** Claude may edit `docs/` and this file when asked.
 - **Don't tick milestone checkboxes.** The developer ticks them. During review, say which
@@ -59,6 +67,6 @@ The developer is building this app to learn. They write all the app code.
   local date parts (never `new Date("YYYY-MM-DD")`), and money is rounded to agorot only
   for display and totals. One shift per day, and no overnight shifts.
 - **Offline:** no runtime CDN dependencies. Every file the app needs (including the built
-  `styles.css`) is in the repo and in the service worker's cache list. Relative paths everywhere (GitHub Pages serves from
+  `dist/output.css`) is in the repo and in the service worker's cache list. Relative paths everywhere (GitHub Pages serves from
   `/babysit-hours/`).
 - **User text** goes in with `textContent`, never `innerHTML`.

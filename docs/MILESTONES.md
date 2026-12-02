@@ -24,20 +24,19 @@ and a review.
 
 ### Tasks
 - [x] `git init`, and a `.gitignore` (at least `.DS_Store`)
-- [x] `index.html`, `app.js`
-- [ ] Remove the browser build (`vendors/`) and its `<script>` tag
-- [ ] Download the Tailwind **standalone CLI** for your Mac from the Tailwind GitHub releases
-  page, at a pinned version (for example v4.3.5, matching what you had). Make it executable.
-  Keep it **out of git**: it's a large, Mac-only binary. Either put it outside the repo
-  (for example `~/bin/tailwindcss`) or put it in the repo root and add it to `.gitignore`
-- [ ] Write down the version and the build commands in `CLAUDE.md` or a README
-- [ ] `src/input.css` containing `@import "tailwindcss";` (the `@theme` block will go here in milestone 1)
-- [ ] Build it to `styles.css` in the repo root and **commit `styles.css`**.
+- [x] `index.html` in the root, `src/app.js`
+- [x] Remove the browser build (`vendors/`) and its `<script>` tag
+- [x] Install `tailwindcss` and `@tailwindcss/cli` with npm. `node_modules` in `.gitignore`;
+  `package.json` and `package-lock.json` committed (the lockfile pins the exact version)
+- [x] `npm run watch` and `npm run build` (minified) scripts, written down in `CLAUDE.md`
+- [x] `src/input.css` containing `@import "tailwindcss";` (the `@theme` block will go here in milestone 1)
+- [x] Build it to `dist/output.css` and **commit it**.
   GitHub Pages serves files as they are and doesn't build anything
 - [x] `<html lang="he" dir="rtl">`
 - [x] Viewport meta, including `viewport-fit=cover` (needed later for the iPhone safe areas)
 - [x] `<title>` with the app name
-- [ ] `styles.css` linked in `<head>` with a relative path (`<link rel="stylesheet" href="styles.css">`)
+- [ ] `dist/output.css` linked in `<head>` with a relative path, and no other CSS output
+  lying around (a stale second file is what hid your styles once already)
 - [x] `app.js` loaded so it runs after the page is parsed (`defer`, or at the end of `<body>`)
 - [x] One visible heading
 - [x] Serve it locally: `python3 -m http.server 8000`, `npx serve .`, or VS Code Live Server
@@ -45,8 +44,8 @@ and a review.
 - [x] First commit
 
 ### Done when
-- [ ] `http://localhost:8000` shows the heading, right-aligned
-- [ ] A `console.log` from `app.js` appears, and there are no console errors
+- [x] `http://localhost:8000` shows the heading, right-aligned
+- [x] A `console.log` from `app.js` appears, and there are no console errors
 
 ### Know this now
 Opening the page on your phone through your computer's network address
@@ -57,10 +56,9 @@ installing the app on a phone after deploying, in milestone 7.
 Tailwind's reset (preflight) removes default heading sizes and margins, so an `<h1>`
 looks like body text until you give it classes. That's expected.
 
-**The daily routine** is two processes: Live Server, plus the CLI in watch mode
-(`tailwindcss -i src/input.css -o styles.css --watch`). If a new class has no effect,
-check the watcher is running first. Before committing for a deploy, run one build
-with `--minify`.
+**The daily routine** is two processes: Live Server, plus `npm run watch`. If a new
+class has no effect, check the watcher is running and that `index.html` links the file
+it writes (`dist/output.css`). Before committing for a deploy, run `npm run build`.
 
 The CLI finds class names by scanning the project's files, skipping anything in
 `.gitignore`. That includes `docs/`, so class names mentioned in these docs end up in
@@ -324,9 +322,9 @@ You now know everything the real export needs.
 - [ ] iOS meta tags (`apple-mobile-web-app-title`, etc.) and `theme-color`
 - [ ] `sw.js`: cache the app files on `install`, delete old caches on `activate`,
   serve from cache on `fetch`
-- [ ] Include `styles.css` in the service worker's cache list. Without it the offline
+- [ ] Include `dist/output.css` in the service worker's cache list. Without it the offline
   app opens unstyled
-- [ ] Deploy a **minified** `styles.css` (build with `--minify` before the deploy commit)
+- [ ] Deploy a **minified** `dist/output.css` (`npm run build` before the deploy commit)
 - [ ] Register the service worker from `app.js` (feature-detect it)
 - [ ] Deploy to GitHub Pages
 - [ ] Install it on her phone and on yours
@@ -338,11 +336,12 @@ You now know everything the real export needs.
 - **Updating.** Know what has to change for her phone to get a new version, and
   write it down in `CLAUDE.md` or a README. You'll forget otherwise.
 - **Paths.** GitHub Pages serves from `/babysit-hours/`, not `/`. Use relative paths
-  (`./app.js`) everywhere, including the manifest and the service worker's cache list.
-- **A stale `styles.css`.** If you deploy without rebuilding, new classes are missing on
+  (`./src/app.js`) everywhere, including the manifest and the service worker's cache list.
+- **A stale `dist/output.css`.** If you deploy without rebuilding, new classes are missing on
   her phone. Check the built file is part of every deploy commit.
-- **Upgrading Tailwind** means downloading a new standalone binary, updating the version
-  you wrote down, rebuilding, and bumping the service worker's cache name.
+- **Upgrading Tailwind** means `npm install` of the new version (which updates the lockfile),
+  rebuilding, updating the version in `CLAUDE.md`, and bumping the service worker's cache name.
+- **`node_modules` isn't deployed.** It's gitignored, so nothing in the app may load from it.
 - **iOS install** is done through Safari → Share → "הוספה למסך הבית". There's no install
   prompt. Plan to show her once.
 

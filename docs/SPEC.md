@@ -32,7 +32,7 @@ This file records **what** the app does and the decisions already made.
 | Backup | Manual: download a JSON backup file and restore from it |
 | Export | A PNG image listing every day (date, times, hours), the expenses, and the totals. Shared through the phone's share sheet, downloaded on desktop |
 | Hosting | Free static host with HTTPS (GitHub Pages). Needed for the service worker, not for a backend |
-| Styling | Tailwind CSS v4 through the **standalone CLI** (pinned version, kept out of git). It builds one minified `styles.css` containing only the classes used, which is committed and deployed. No CDN, no Node |
+| Styling | Tailwind CSS v4 through the **npm CLI** (version pinned by `package-lock.json`). It builds one minified `dist/output.css` containing only the classes used, which is committed and deployed. No CDN; Node is a build tool only |
 | Install | Installable PWA (manifest and service worker), works offline |
 | Time display | Plain `14:00-18:30` (inside an LTR-isolated element so it doesn't flip) |
 
