@@ -25,14 +25,19 @@ and a review.
 ### Tasks
 - [x] `git init`, and a `.gitignore` (at least `.DS_Store`)
 - [x] `index.html`, `app.js`
-- [x] Tailwind browser build saved in the repo, with the exact version in the file name
-  (for example `vendor/tailwindcss-browser-4.x.y.js`). Get the exact version by opening the
-  `@4` address on jsDelivr once and noting which version it resolves to
+- [ ] Remove the browser build (`vendors/`) and its `<script>` tag
+- [ ] Download the Tailwind **standalone CLI** for your Mac from the Tailwind GitHub releases
+  page, at a pinned version (for example v4.3.5, matching what you had). Make it executable.
+  Keep it **out of git**: it's a large, Mac-only binary. Either put it outside the repo
+  (for example `~/bin/tailwindcss`) or put it in the repo root and add it to `.gitignore`
+- [ ] Write down the version and the build commands in `CLAUDE.md` or a README
+- [ ] `src/input.css` containing `@import "tailwindcss";` (the `@theme` block will go here in milestone 1)
+- [ ] Build it to `styles.css` in the repo root and **commit `styles.css`**.
+  GitHub Pages serves files as they are and doesn't build anything
 - [x] `<html lang="he" dir="rtl">`
 - [x] Viewport meta, including `viewport-fit=cover` (needed later for the iPhone safe areas)
 - [x] `<title>` with the app name
-- [x] Tailwind loaded from `vendor/` with a **relative path** (no CDN address left in `index.html`),
-  in `<head>` and **without** `defer`, so styles exist before the page first paints
+- [ ] `styles.css` linked in `<head>` with a relative path (`<link rel="stylesheet" href="styles.css">`)
 - [x] `app.js` loaded so it runs after the page is parsed (`defer`, or at the end of `<body>`)
 - [x] One visible heading
 - [x] Serve it locally: `python3 -m http.server 8000`, `npx serve .`, or VS Code Live Server
@@ -52,6 +57,16 @@ installing the app on a phone after deploying, in milestone 7.
 Tailwind's reset (preflight) removes default heading sizes and margins, so an `<h1>`
 looks like body text until you give it classes. That's expected.
 
+**The daily routine** is two processes: Live Server, plus the CLI in watch mode
+(`tailwindcss -i src/input.css -o styles.css --watch`). If a new class has no effect,
+check the watcher is running first. Before committing for a deploy, run one build
+with `--minify`.
+
+The CLI finds class names by scanning the project's files, skipping anything in
+`.gitignore`. That includes `docs/`, so class names mentioned in these docs end up in
+the CSS. It's harmless, but you can exclude the folder with `@source not "../docs";`
+in `src/input.css`.
+
 ---
 
 ## Milestone 1: static main screen
@@ -66,8 +81,8 @@ hard-coded sample data. No JavaScript behaviour yet.
 - [ ] Work days list with 3–4 sample rows, and expenses list with 2 rows
 - [ ] Empty-state sentences (you can hide them for now)
 - [ ] `שליחת סיכום החודש` button, `הגדרות` link
-- [ ] Theme variables for the palette (and any custom sizes) in a `<style type="text/tailwindcss">`
-  block with `@theme`, so you write `bg-primary`, not `bg-[#2f6f5e]` everywhere
+- [ ] Theme variables for the palette (and any custom sizes) in `src/input.css` with
+  `@theme`, so you write `bg-primary`, not `bg-[#2f6f5e]` everywhere
 - [ ] Repeated button styles kept in one place: a small `@layer components` rule, or a
   consistent class list you reuse. Don't let five slightly different buttons appear
 
@@ -151,6 +166,8 @@ Open questions 1 (stepper starting point) and 2 (date picker) in `SPEC.md`.
 - **Keyboard on phones.** `inputmode="decimal"` shows a number pad that includes `.`;
   iPhone's number pad has no `:`. That's why `14.30` and `1430` must parse.
   Don't use `<input type="time">`. Its picker is small and inconsistent.
+- **Classes set from JavaScript** must appear as whole strings in `app.js`, because the
+  CLI only reads text. `` `text-${kind}` `` is never found; `isError ? 'text-danger' : 'text-primary'` is.
 - **Focus on open.** `showModal()` focuses the first focusable element. If that's
   the date input, the phone may pop a picker immediately. Consider making the
   dialog heading focusable (`tabindex="-1"`) and `autofocus` it.
@@ -307,8 +324,9 @@ You now know everything the real export needs.
 - [ ] iOS meta tags (`apple-mobile-web-app-title`, etc.) and `theme-color`
 - [ ] `sw.js`: cache the app files on `install`, delete old caches on `activate`,
   serve from cache on `fetch`
-- [ ] Include the `vendor/` Tailwind file in the service worker's cache list. Without
-  it the offline app opens unstyled
+- [ ] Include `styles.css` in the service worker's cache list. Without it the offline
+  app opens unstyled
+- [ ] Deploy a **minified** `styles.css` (build with `--minify` before the deploy commit)
 - [ ] Register the service worker from `app.js` (feature-detect it)
 - [ ] Deploy to GitHub Pages
 - [ ] Install it on her phone and on yours
@@ -321,12 +339,10 @@ You now know everything the real export needs.
   write it down in `CLAUDE.md` or a README. You'll forget otherwise.
 - **Paths.** GitHub Pages serves from `/babysit-hours/`, not `/`. Use relative paths
   (`./app.js`) everywhere, including the manifest and the service worker's cache list.
-- **Tailwind at startup.** The browser build generates CSS every time the app opens.
-  On her phone, check how long the first paint takes and whether unstyled content
-  flashes. If it's bad, the fallback is generating a static CSS file with the Tailwind
-  CLI. Your classes stay the same.
-- **Upgrading Tailwind** means replacing the `vendor/` file (new version in the name),
-  updating `index.html` and the cache list, and bumping the cache name.
+- **A stale `styles.css`.** If you deploy without rebuilding, new classes are missing on
+  her phone. Check the built file is part of every deploy commit.
+- **Upgrading Tailwind** means downloading a new standalone binary, updating the version
+  you wrote down, rebuilding, and bumping the service worker's cache name.
 - **iOS install** is done through Safari → Share → "הוספה למסך הבית". There's no install
   prompt. Plan to show her once.
 

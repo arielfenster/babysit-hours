@@ -2,8 +2,17 @@
 
 A Hebrew, right-to-left web app for one elderly babysitter: she records each day's
 start and end time and her expenses, sees what she's owed for the month, and sends
-a summary image to the family. Plain HTML, Tailwind (browser build, saved in `vendor/`)
+a summary image to the family. Plain HTML, Tailwind v4 (standalone CLI, no Node)
 and vanilla JavaScript. Data stays in `localStorage`. Installable PWA on GitHub Pages.
+
+## Styles build
+
+- Source: `src/input.css` (`@import "tailwindcss";` plus the `@theme` palette)
+- Output: `styles.css` in the repo root. **It is committed**, because GitHub Pages doesn't build
+- Develop: `tailwindcss -i src/input.css -o styles.css --watch`, alongside Live Server
+- Deploy: `tailwindcss -i src/input.css -o styles.css --minify`, then commit
+- The CLI binary is not in git. Version: _(fill in)_
+- Classes set from JavaScript must be written as whole strings, or the CLI won't find them
 
 - **What the app does and every decision made:** [docs/SPEC.md](docs/SPEC.md)
 - **How it's being built, milestone by milestone:** [docs/MILESTONES.md](docs/MILESTONES.md)
@@ -49,7 +58,7 @@ The developer is building this app to learn. They write all the app code.
 - **Data:** times are minutes since midnight, dates are `"YYYY-MM-DD"` strings built from
   local date parts (never `new Date("YYYY-MM-DD")`), and money is rounded to agorot only
   for display and totals. One shift per day, and no overnight shifts.
-- **Offline:** no runtime CDN dependencies. Every file the app needs is in the repo and in
-  the service worker's cache list. Relative paths everywhere (GitHub Pages serves from
+- **Offline:** no runtime CDN dependencies. Every file the app needs (including the built
+  `styles.css`) is in the repo and in the service worker's cache list. Relative paths everywhere (GitHub Pages serves from
   `/babysit-hours/`).
 - **User text** goes in with `textContent`, never `innerHTML`.
