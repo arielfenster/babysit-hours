@@ -1,1 +1,31 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+	--color-page: #f6f4ef;
+	--color-ink: #1d1d1b;
+	--color-ink-muted: #55554f;
+	--color-ink-faint: #888780;
+	--color-line: #d6d1c5;
+	--color-primary: #2f6f5e;
+	--color-primary-tint: #f2f6f4;
+	--color-accent: #b8502a;
+	--color-danger: #b3261e;
+}
+
+@layer components {
+	.card {
+		@apply w-full rounded-lg shadow-md bg-white border-line border p-3;
+	}
+
+	.card-content {
+		@apply flex flex-col gap-2;
+	}
+
+	.card-row {
+		@apply flex w-full justify-between items-center;
+	}
+
+	.card-divider {
+		@apply w-full h-px bg-line;
+	}
+}

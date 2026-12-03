@@ -35,7 +35,7 @@ and a review.
 - [x] `<html lang="he" dir="rtl">`
 - [x] Viewport meta, including `viewport-fit=cover` (needed later for the iPhone safe areas)
 - [x] `<title>` with the app name
-- [ ] `dist/output.css` linked in `<head>` with a relative path, and no other CSS output
+- [x] `dist/output.css` linked in `<head>` with a relative path, and no other CSS output
   lying around (a stale second file is what hid your styles once already)
 - [x] `app.js` loaded so it runs after the page is parsed (`defer`, or at the end of `<body>`)
 - [x] One visible heading
@@ -73,15 +73,15 @@ in `src/input.css`.
 hard-coded sample data. No JavaScript behaviour yet.
 
 ### Tasks
-- [ ] Header with month title and ‹ › buttons (previous month on the **right** in RTL)
-- [ ] Summary card: hours, wage, expenses, total to pay (the biggest number)
-- [ ] `+ יום עבודה` and `+ הוצאה` buttons side by side
-- [ ] Work days list with 3–4 sample rows, and expenses list with 2 rows
-- [ ] Empty-state sentences (you can hide them for now)
-- [ ] `שליחת סיכום החודש` button, `הגדרות` link
-- [ ] Theme variables for the palette (and any custom sizes) in `src/input.css` with
+- [x] Header with month title and ‹ › buttons (previous month on the **right** in RTL)
+- [x] Summary card: hours, wage, expenses, total to pay (the biggest number)
+- [x] `+ יום עבודה` and `+ הוצאה` buttons side by side
+- [x] Work days list with 3–4 sample rows, and expenses list with 2 rows
+- [x] Empty-state sentences (you can hide them for now)
+- [x] `שליחת סיכום החודש` button, `הגדרות` link
+- [x] Theme variables for the palette (and any custom sizes) in `src/input.css` with
   `@theme`, so you write `bg-primary`, not `bg-[#2f6f5e]` everywhere
-- [ ] Repeated button styles kept in one place: a small `@layer components` rule, or a
+- [x] Repeated button styles kept in one place: a small `@layer components` rule, or a
   consistent class list you reuse. Don't let five slightly different buttons appear
 
 ### Concepts
