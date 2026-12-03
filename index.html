@@ -6,8 +6,134 @@
 		<link rel="stylesheet" href="dist/output.css" />
 		<title>שעות עבודה</title>
 	</head>
-	<body class="w-full h-full bg-amber-600">
-		<script src="src/app.js" defer></script>
-		<h1>חשב את השכר שלך</h1>
+	<body class="w-screen h-screen bg-page">
+		<script src="src/app.js" type="module" defer></script>
+		<main
+			class="mx-auto w-sm rounded-t-2xl border-2 h-screen flex flex-col items-center rounded-lg overflow-y-hidden"
+		>
+			<header class="bg-primary flex justify-around items-center w-full py-4">
+				<button
+					id="next_month_button"
+					class="rounded-full cursor-pointer border-white border text-white p-2"
+				>
+					הבא
+				</button>
+				<span class="text-xl text-white font-bold"> נובמבר 2026</span>
+				<button
+					id="prev_month_button"
+					class="rounded-full cursor-pointer border-white border text-white p-2"
+				>
+					קודם
+				</button>
+			</header>
+			<div class="p-4 w-full h-full flex flex-col gap-4 overflow-y-auto">
+				<button class="card cursor-pointer">
+					<div class="card-content">
+						<div class="card-row">
+							<span>סה״כ שעות</span>
+							<span>16</span>
+						</div>
+						<div class="card-row">
+							<span>סה״כ שכר</span>
+							<span dir="auto">&#8362; 800</span>
+						</div>
+						<div class="card-row">
+							<span>הוצאות נלוות</span>
+							<span dir="auto">&#8362; 13.50</span>
+						</div>
+						<div class="card-divider"></div>
+						<div class="card-row">
+							<span class="text-lg">סה״כ לתשלום</span>
+							<b dir="auto" class="text-2xl text-primary">&#8362; 1,213</b>
+						</div>
+					</div>
+				</button>
+				<div class="flex gap-8 justify-between items-center">
+					<button id="add_work_day_button" class="btn w-1/2 bg-primary text-white">
+						+ יום עבודה
+					</button>
+					<button
+						id="add_expense_button"
+						class="btn w-1/2 bg-white border-primary border rounded-lg"
+					>
+						+ הוצאה
+					</button>
+				</div>
+				<div class="flex flex-col gap-2">
+					<h3>ימי עבודה</h3>
+					<div class="flex flex-col gap-2">
+						<button class="card cursor-pointer">
+							<div class="card-row">
+								<div class="flex flex-col items-start">
+									<span class="font-medium">שלישי 3.11</span>
+									<span class="text-sm font-normal">14:00-18:00</span>
+								</div>
+								<span class="font-medium">4.5 שעות</span>
+							</div>
+						</button>
+						<button class="card cursor-pointer">
+							<div class="card-row">
+								<div class="flex flex-col items-start">
+									<span class="font-medium">שלישי 3.11</span>
+									<span class="text-sm font-normal">14:00-18:00</span>
+								</div>
+								<span class="font-medium">4.5 שעות</span>
+							</div>
+						</button>
+						<button class="card cursor-pointer">
+							<div class="card-row">
+								<div class="flex flex-col items-start">
+									<span class="font-medium">חמישי 5.11</span>
+									<span class="text-sm font-normal">14:00-18:00</span>
+								</div>
+								<span class="font-medium">4.5 שעות</span>
+							</div>
+						</button>
+						<button class="card cursor-pointer">
+							<div class="card-row">
+								<div class="flex flex-col items-start">
+									<span class="font-medium">שלישי 3.11</span>
+									<span class="text-sm font-normal">14:00-18:00</span>
+								</div>
+								<span class="font-medium">4.5 שעות</span>
+							</div>
+						</button>
+					</div>
+					<span class="text-2xl font-semibold hidden">אין לך ימי עבודה בחודש זה</span>
+				</div>
+				<div class="flex flex-col gap-2">
+					<h3>הוצאות</h3>
+					<div class="flex flex-col gap-2">
+						<button class="card cursor-pointer">
+							<div class="card-row">
+								<div class="flex flex-col items-start">
+									<span class="font-medium">נסיעה</span>
+									<span class="text-sm font-normal">שלישי 3.11</span>
+								</div>
+								<span dir="auto" class="font-medium">&#8362; 13.50</span>
+							</div>
+						</button>
+						<button class="card cursor-pointer">
+							<div class="card-row">
+								<div class="flex flex-col items-start">
+									<span class="font-medium">ארטיק</span>
+									<span class="text-sm font-normal">חמישי 5.11</span>
+								</div>
+								<span dir="auto" class="font-medium">&#8362; 8</span>
+							</div>
+						</button>
+					</div>
+				</div>
+				<div class="flex flex-col gap-2">
+					<button
+						id="send_monthly_summary_button"
+						class="rounded-lg bg-accent py-3 px-6 text-white text-lg cursor-pointer"
+					>
+						שליחת סיכום החודש
+					</button>
+					<button id="settings_button" class="underline cursor-pointer">הגדרות</button>
+				</div>
+			</div>
+		</main>
 	</body>
 </html>
