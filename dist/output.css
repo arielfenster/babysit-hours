@@ -323,9 +323,6 @@
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
   }
-  .text-center {
-    text-align: center;
-  }
   .text-end {
     text-align: end;
   }
