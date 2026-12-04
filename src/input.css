@@ -13,6 +13,10 @@
 }
 
 @layer components {
+	.phone-view {
+		@apply mx-auto w-sm rounded-2xl border-2 flex flex-col overflow-y-hidden;
+	}
+
 	.card {
 		@apply w-full rounded-lg shadow-md bg-white border-line border p-3;
 	}
@@ -30,6 +34,21 @@
 	}
 
 	.btn {
-		@apply cursor-pointer text-lg text-center py-3 px-6 rounded-lg
+		@apply cursor-pointer text-lg text-center py-3 px-6 rounded-lg shadow-sm;
+	}
+
+	.btn-primary {
+		@apply bg-primary text-white;
+	}
+
+	.btn-secondary {
+		@apply bg-white border-primary border text-primary;
+	}
+
+	.btn-accent {
+		@apply bg-accent text-white;
+	}
+
+	.btn-danger {
 	}
 }
