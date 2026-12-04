@@ -97,12 +97,14 @@ From top to bottom:
 - **First launch:** if no rate is set, open settings automatically with a short
   welcome line asking for the rate.
 
-### Summary preview (dialog)
+### Summary preview (full-screen)
 
-- The generated image, scaled to fit
-- `שליחה` (share sheet), shown only if the device can share files
-- `שמירת התמונה` (download)
-- `סגירה`
+- Header: `סיכום החודש` and `סגירה`
+- The generated image at the full width of the screen. The image area scrolls vertically;
+  nothing else does
+- A fixed bottom bar, always visible:
+  - `שליחה` (share sheet), shown only if the device can share files
+  - `שמירת התמונה` (download)
 
 ## Exported image
 
@@ -110,7 +112,8 @@ From top to bottom:
 - Table of days: date, time range, hours. Alternate row shading
 - Table of expenses: date, description, amount. **Leave it out** when there are none
 - Totals box: total hours, hourly rate, wage, expenses, **total to pay** (emphasized)
-- Readable when viewed on a phone in WhatsApp (about 1080px wide)
+- About 1080px wide, one column, and as tall as the month needs. Fonts are sized so the text
+  stays readable when the image is shown at phone width (about 360px), in the preview and in WhatsApp
 
 ## Behaviour rules
 

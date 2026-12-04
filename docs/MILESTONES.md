@@ -282,9 +282,26 @@ You now know everything the real export needs.
 - **Text baseline.** `fillText`'s `y` is the baseline by default. `ctx.textBaseline = 'middle'`
   makes centering text in a row easier.
 - **Resolution.** Draw at about 1080px wide. It looks sharp on phones and is a normal size for WhatsApp.
+- **Readable at phone width.** On a phone, the image is shown about 360px wide, a third of
+  its real size, in both the preview and WhatsApp. Size the fonts so they still read well
+  at that scale: about **45–50px** for body text in a 1080px canvas, which comes out at about
+  15–16px on screen, and larger for the title and the total. Keep it one column, narrow
+  and tall. A long month makes a taller image, not smaller text.
 - **Long text.** Use `measureText` to truncate long expense descriptions with `…`.
 - **Bidi.** Draw values that mix numbers and symbols (`₪813.50`, `14:00-18:30`) with
   `ctx.direction = 'ltr'`, and Hebrew labels with `'rtl'`.
+
+### The preview screen
+A small dialog with the image scaled to fit doesn't work: a whole month shrinks to
+unreadable text. Make the preview **full-screen** instead:
+- **Header:** the title `סיכום החודש` and a `סגירה` button. It doesn't scroll.
+- **Middle:** the image at the **full width of the screen** with automatic height. Only this
+  area scrolls, vertically, with a finger. No pinch-to-zoom needed.
+- **Bottom bar:** `שליחה` and `שמירת התמונה`, fixed, so they're visible at any scroll position.
+
+Approach: make the dialog fill the viewport, lay it out as a flex column (header, scroll area,
+button bar), and give only the middle part vertical scrolling. Mind the iPhone safe area
+under the bottom bar.
 
 ### Sharing
 - `navigator.canShare({ files: [file] })` tells you if file sharing works. If not,
@@ -297,7 +314,7 @@ You now know everything the real export needs.
 
 ### Tasks
 - [ ] `drawSummary(monthData)` → canvas, following the spec's "Exported image" section
-- [ ] Summary preview dialog with the image
+- [ ] Full-screen summary preview: fixed header and button bar, the image at full width in a scrolling middle area
 - [ ] Share button (when supported) and download button
 - [ ] Empty month: show a message instead of an empty image
 
@@ -305,6 +322,8 @@ You now know everything the real export needs.
 - [ ] The image matches the spec and the totals on screen
 - [ ] Hebrew reads correctly and numbers aren't reversed
 - [ ] A month with 25 shifts still fits and looks fine
+- [ ] On a 360px-wide phone, the preview's text is readable without zooming, and scrolling
+  reaches the totals while the send and save buttons stay visible
 - [ ] Share works on a real phone (after milestone 7, or through your network address,
   since `navigator.share` needs HTTPS. Desktop Chrome and Safari on `localhost` work)
 

@@ -27,7 +27,7 @@
 				</button>
 			</header>
 			<div class="p-4 w-full h-full flex flex-col gap-4 overflow-y-auto">
-				<button class="card cursor-pointer">
+				<div class="card">
 					<div class="card-content">
 						<div class="card-row">
 							<span>סה״כ שעות</span>
@@ -35,26 +35,26 @@
 						</div>
 						<div class="card-row">
 							<span>סה״כ שכר</span>
-							<span dir="auto">&#8362; 800</span>
+							<span dir="ltr">&#8362; 800</span>
 						</div>
 						<div class="card-row">
 							<span>הוצאות נלוות</span>
-							<span dir="auto">&#8362; 13.50</span>
+							<span dir="ltr">&#8362; 13.50</span>
 						</div>
 						<div class="card-divider"></div>
 						<div class="card-row">
 							<span class="text-lg">סה״כ לתשלום</span>
-							<b dir="auto" class="text-2xl text-primary">&#8362; 1,213</b>
+							<b dir="ltr" class="text-2xl text-primary">&#8362; 1,213</b>
 						</div>
 					</div>
-				</button>
+				</div>
 				<div class="flex gap-8 justify-between items-center">
 					<button id="add_work_day_button" class="btn w-1/2 bg-primary text-white">
 						+ יום עבודה
 					</button>
 					<button
 						id="add_expense_button"
-						class="btn w-1/2 bg-white border-primary border rounded-lg"
+						class="btn w-1/2 bg-white border-primary border text-primary"
 					>
 						+ הוצאה
 					</button>
@@ -110,7 +110,7 @@
 									<span class="font-medium">נסיעה</span>
 									<span class="text-sm font-normal">שלישי 3.11</span>
 								</div>
-								<span dir="auto" class="font-medium">&#8362; 13.50</span>
+								<span dir="ltr" class="font-medium">&#8362; 13.50</span>
 							</div>
 						</button>
 						<button class="card cursor-pointer">
@@ -119,16 +119,14 @@
 									<span class="font-medium">ארטיק</span>
 									<span class="text-sm font-normal">חמישי 5.11</span>
 								</div>
-								<span dir="auto" class="font-medium">&#8362; 8</span>
+								<span dir="ltr" class="font-medium">&#8362; 8</span>
 							</div>
 						</button>
+						<span class="text-2xl font-semibold hidden">אין לך הוצאות בחודש זה</span>
 					</div>
 				</div>
 				<div class="flex flex-col gap-2">
-					<button
-						id="send_monthly_summary_button"
-						class="rounded-lg bg-accent py-3 px-6 text-white text-lg cursor-pointer"
-					>
+					<button id="send_monthly_summary_button" class="btn bg-accent text-white">
 						שליחת סיכום החודש
 					</button>
 					<button id="settings_button" class="underline cursor-pointer">הגדרות</button>
