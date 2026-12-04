@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שעות עבודה: mockup</title>
+<style>
+  :root {
+    --page: #f6f4ef; --ink: #1d1d1b; --ink-muted: #55554f; --ink-faint: #888780;
+    --line: #d6d1c5; --primary: #2f6f5e; --primary-tint: #f2f6f4;
+    --accent: #b8502a; --danger: #b3261e; --scrim: #6b6b66;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #e7e4dc; color: var(--ink); }
+  .intro { max-width: 900px; margin: 0 auto; padding: 24px 16px 8px; direction: ltr; text-align: left; color: var(--ink-muted); font-size: 14px; line-height: 1.5; }
+  .intro h1 { color: var(--ink); font-size: 22px; margin: 0 0 6px; }
+  section { padding: 8px 16px 24px; }
+  section > h2 { max-width: 1400px; margin: 16px auto 12px; font-size: 18px; color: var(--primary); }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; }
+  .cap { font-size: 13px; color: var(--ink-muted); text-align: center; margin: 0 auto 8px; max-width: 340px; line-height: 1.4; }
+
+  /* phone frame: 360px content width */
+  .phone { width: 376px; height: 760px; border: 8px solid #2c2c2a; border-radius: 36px; background: var(--page); overflow: hidden; position: relative; display: flex; flex-direction: column; font-size: 20px; line-height: 1.4; }
+  .phone.scrim { background: var(--scrim); justify-content: center; }
+  .scroll { flex: 1; overflow-y: auto; }
+
+  /* main screen */
+  .hd { background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; flex: none; }
+  .hd .month { font-size: 22px; font-weight: 600; }
+  .nav { min-height: 56px; min-width: 72px; padding: 0 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.75); background: transparent; color: #fff; font: inherit; font-size: 18px; font-weight: 500; }
+  .back-link { display: block; text-align: center; padding: 14px; color: var(--primary); font-weight: 600; text-decoration: underline; background: var(--primary-tint); border-bottom: 1px solid var(--line); }
+  .content { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .summary { padding: 12px 14px; }
+  .sr { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; }
+  .sr.total { border-top: 1.5px solid var(--line); margin-top: 6px; padding-top: 10px; font-weight: 600; }
+  .sr.total b { font-size: 30px; color: var(--primary); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { min-height: 56px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 20px; padding: 10px 12px; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .btn.primary { background: var(--primary); color: #fff; border: 0; }
+  .btn.secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+  .btn.accent { background: var(--accent); color: #fff; border: 0; }
+  .btn.danger-outline { background: #fff; color: var(--danger); border: 2px solid var(--danger); }
+  .btn.danger { background: var(--danger); color: #fff; border: 0; }
+  .list-title { font-weight: 600; font-size: 20px; margin: 4px 0 -4px; }
+  .item { min-height: 72px; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; text-align: start; width: 100%; font: inherit; color: inherit; }
+  .item .main { display: flex; flex-direction: column; align-items: flex-start; }
+  .item .t { font-weight: 600; }
+  .item .s { color: var(--ink-muted); font-size: 17px; }
+  .item .v { font-weight: 600; }
+  .empty { color: var(--ink-muted); padding: 18px 14px; text-align: center; }
+  .settings-link { min-height: 56px; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); text-decoration: underline; }
+
+  /* dialogs */
+  .dlg { background: var(--page); margin: 0 10px; border-radius: 18px; padding: 18px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .dlg h3 { margin: 0 0 14px; font-size: 24px; }
+  .field { margin-bottom: 14px; }
+  .label { font-weight: 600; margin-bottom: 6px; display: block; }
+  .input { min-height: 56px; border: 2px solid var(--line); border-radius: 12px; background: #fff; display: flex; align-items: center; padding: 0 14px; font-size: 22px; }
+  .input.placeholder { color: var(--ink-faint); }
+  .chips { display: flex; gap: 8px; margin-top: 8px; }
+  .chip { min-height: 48px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--primary); color: var(--primary); background: #fff; font-weight: 600; display: flex; align-items: center; }
+  .stepper { display: flex; gap: 8px; }
+  .step { width: 64px; height: 64px; flex: none; border: 2px solid var(--primary); border-radius: 12px; background: #fff; color: var(--primary); font-size: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .time { flex: 1; height: 64px; border: 2px solid var(--line); border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; }
+  .time.placeholder { color: var(--ink-faint); font-weight: 400; }
+  .live { color: var(--primary); font-weight: 600; margin: 2px 0 12px; }
+  .error { color: var(--danger); font-weight: 600; margin: 2px 0 12px; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .gap-above { margin-top: 18px; }
+  .note { font-size: 17px; color: var(--ink-muted); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 4px 0 14px; }
+  .welcome { background: var(--primary-tint); border: 1.5px solid var(--primary); color: var(--primary); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-weight: 600; }
+
+  /* full-screen preview */
+  .pv-top { background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; flex: none; }
+  .pv-top .title { font-size: 22px; font-weight: 600; }
+  .pv-bar { flex: none; background: #fff; border-top: 1px solid var(--line); padding: 10px 12px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; box-shadow: 0 -4px 12px rgba(0,0,0,.07); }
+  .pv-bar .btn { font-size: 18px; }
+
+  /* the exported image, drawn at phone scale (360px ≈ 1080px / 3) */
+  .img { background: #fff; padding: 16px 14px 20px; font-size: 16px; line-height: 1.35; }
+  .img .h1 { font-size: 24px; font-weight: 700; color: var(--primary); }
+  .img .h2 { font-size: 16px; color: var(--ink-muted); margin-bottom: 12px; }
+  .img table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  .img th { background: var(--primary); color: #fff; font-weight: 600; text-align: start; padding: 7px 6px; }
+  .img td { padding: 7px 6px; }
+  .img tr:nth-child(even) td { background: var(--primary-tint); }
+  .img .num { text-align: end; }
+  .img .totals { border: 2px solid var(--primary); border-radius: 10px; padding: 8px 12px; }
+  .img .totals .sr.total b { font-size: 22px; }
+
+  .img-large { width: 540px; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .img-large .img { font-size: 22px; padding: 24px 22px 28px; }
+  .img-large .img .h1 { font-size: 34px; }
+  .img-large .img .h2 { font-size: 22px; }
+  .img-large .img .totals .sr.total b { font-size: 30px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1><bdi lang="he">שעות עבודה</bdi>: screen mockup</h1>
+  Design reference only. It isn't app code, and none of it is wired up. Each phone shows a 360px-wide screen,
+  a common narrow Android width. The colours come from the spec's palette. Every dialog is a <code>&lt;dialog&gt;</code>
+  on the same page (index.html), opened with <code>showModal()</code> over the main screen.
+</div>
+
+<!-- ============================================================ -->
+<section>
+<h2>Main screen</h2>
+<div class="row">
+
+  <div>
+    <p class="cap">1 · Main screen, current month</p>
+    <div dir="rtl" lang="he" class="phone">
+      <div class="hd">
+        <button class="nav">הבא</button>
+        <span class="month">נובמבר 2026</span>
+        <button class="nav">קודם</button>
+      </div>
+      <div class="scroll"><div class="content">
+        <div class="card summary">
+          <div class="sr"><span>סה״כ שעות</span><b>16</b></div>
+          <div class="sr"><span>שכר (<bdi dir="ltr">₪50</bdi> לשעה)</span><b><bdi dir="ltr">₪800.00</bdi></b></div>
+          <div class="sr"><span>הוצאות</span><b><bdi dir="ltr">₪13.50</bdi></b></div>
+          <div class="sr total"><span>סה״כ לתשלום</span><b><bdi dir="ltr">₪813.50</bdi></b></div>
+        </div>
+        <div class="two">
+          <button class="btn primary">+ יום עבודה</button>
+          <button class="btn secondary">+ הוצאה</button>
+        </div>
+        <div class="list-title">ימי עבודה</div>
+        <button class="card item"><span class="main"><span class="t">שלישי 3.11</span><span class="s"><bdi dir="ltr">14:00-18:30</bdi></span></span><span class="v">4.5 שעות</span></button>
+        <button class="card item"><span class="main"><span class="t">חמישי 5.11</span><span class="s"><bdi dir="ltr">07:00-09:00</bdi></span></span><span class="v">2 שעות</span></button>
+        <button class="card item"><span class="main"><span class="t">שלישי 10.11</span><span class="s"><bdi dir="ltr">14:00-18:00</bdi></span></span><span class="v">4 שעות</span></button>
+        <button class="card item"><span class="main"><span class="t">חמישי 12.11</span><span class="s"><bdi dir="ltr">13:30-19:00</bdi></span></span><span class="v">5.5 שעות</span></button>
+        <div class="list-title">הוצאות</div>
+        <button class="card item"><span class="main"><span class="t">ארטיק</span><span class="s">5.11</span></span><span class="v"><bdi dir="ltr">₪8.00</bdi></span></button>
+        <button class="card item"><span class="main"><span class="t">ממתק</span><span class="s">12.11</span></span><span class="v"><bdi dir="ltr">₪5.50</bdi></span></button>
+        <button class="btn accent" style="margin-top:6px">שליחת סיכום החודש</button>
+        <a class="settings-link">הגדרות</a>
+      </div></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">2 · Another month, with nothing entered yet: the "back to current month" link and the empty states</p>
+    <div dir="rtl" lang="he" class="phone">
+      <div class="hd">
+        <button class="nav">הבא</button>
+        <span class="month">אוקטובר 2026</span>
+        <button class="nav">קודם</button>
+      </div>
+      <a class="back-link">חזרה לחודש הנוכחי</a>
+      <div class="scroll"><div class="content">
+        <div class="card summary">
+          <div class="sr"><span>סה״כ שעות</span><b>0</b></div>
+          <div class="sr"><span>שכר (<bdi dir="ltr">₪50</bdi> לשעה)</span><b><bdi dir="ltr">₪0.00</bdi></b></div>
+          <div class="sr"><span>הוצאות</span><b><bdi dir="ltr">₪0.00</bdi></b></div>
+          <div class="sr total"><span>סה״כ לתשלום</span><b><bdi dir="ltr">₪0.00</bdi></b></div>
+        </div>
+        <div class="two">
+          <button class="btn primary">+ יום עבודה</button>
+          <button class="btn secondary">+ הוצאה</button>
+        </div>
+        <div class="list-title">ימי עבודה</div>
+        <div class="card empty">אין ימי עבודה בחודש הזה</div>
+        <div class="list-title">הוצאות</div>
+        <div class="card empty">אין הוצאות בחודש הזה</div>
+        <button class="btn accent" style="margin-top:6px">שליחת סיכום החודש</button>
+        <a class="settings-link">הגדרות</a>
+      </div></div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+<h2>Work day</h2>
+<div class="row">
+
+  <div>
+    <p class="cap">3 · New work day, opened from "+ יום עבודה". The end time is still empty, so there's an error</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>יום עבודה חדש</h3>
+        <div class="field">
+          <span class="label">תאריך</span>
+          <div class="input">30.11.2026</div>
+          <div class="chips"><span class="chip">היום</span><span class="chip">אתמול</span></div>
+        </div>
+        <div class="field">
+          <span class="label">שעת התחלה</span>
+          <div class="stepper"><span class="step">−</span><span class="time" dir="ltr">14:00</span><span class="step">+</span></div>
+        </div>
+        <div class="field">
+          <span class="label">שעת סיום</span>
+          <div class="stepper"><span class="step">−</span><span class="time placeholder" dir="ltr">--:--</span><span class="step">+</span></div>
+        </div>
+        <div class="error">יש לבחור שעת סיום</div>
+        <div class="stack">
+          <button class="btn primary">שמירה</button>
+          <button class="btn secondary">ביטול</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">4 · Edit a work day, opened by tapping "שלישי 3.11". Delete appears only here, set apart from the other buttons</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>עריכת יום עבודה</h3>
+        <div class="field">
+          <span class="label">תאריך</span>
+          <div class="input">3.11.2026</div>
+          <div class="chips"><span class="chip">היום</span><span class="chip">אתמול</span></div>
+        </div>
+        <div class="field">
+          <span class="label">שעת התחלה</span>
+          <div class="stepper"><span class="step">−</span><span class="time" dir="ltr">14:00</span><span class="step">+</span></div>
+        </div>
+        <div class="field">
+          <span class="label">שעת סיום</span>
+          <div class="stepper"><span class="step">−</span><span class="time" dir="ltr">18:30</span><span class="step">+</span></div>
+        </div>
+        <div class="live">4.5 שעות · <bdi dir="ltr">₪225.00</bdi></div>
+        <div class="stack">
+          <button class="btn primary">שמירה</button>
+          <button class="btn secondary">ביטול</button>
+          <button class="btn danger-outline gap-above">מחיקת יום העבודה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">5 · Delete confirmation: a second dialog on top of the edit dialog, naming exactly what will be deleted</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>למחוק את יום העבודה?</h3>
+        <p style="margin:0 0 18px">שלישי 3.11, <bdi dir="ltr">14:00-18:30</bdi> (4.5 שעות)</p>
+        <div class="stack">
+          <button class="btn danger">כן, למחוק</button>
+          <button class="btn secondary">לא, לחזור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+<h2>Expense</h2>
+<div class="row">
+
+  <div>
+    <p class="cap">6 · New expense, opened from "+ הוצאה". The date defaults to today, and amounts use a numeric keyboard</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>הוצאה חדשה</h3>
+        <div class="field"><span class="label">תאריך</span><div class="input">30.11.2026</div></div>
+        <div class="field"><span class="label">תיאור</span><div class="input placeholder">לדוגמה: ארטיק</div></div>
+        <div class="field"><span class="label">סכום (₪)</span><div class="input placeholder" dir="ltr" style="justify-content:flex-end">0.00</div></div>
+        <div class="stack">
+          <button class="btn primary">שמירה</button>
+          <button class="btn secondary">ביטול</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">7 · Edit an expense, opened by tapping "ארטיק". Delete asks for confirmation, the same way as for a work day</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>עריכת הוצאה</h3>
+        <div class="field"><span class="label">תאריך</span><div class="input">5.11.2026</div></div>
+        <div class="field"><span class="label">תיאור</span><div class="input">ארטיק</div></div>
+        <div class="field"><span class="label">סכום (₪)</span><div class="input" dir="ltr" style="justify-content:flex-end">8.00</div></div>
+        <div class="stack">
+          <button class="btn primary">שמירה</button>
+          <button class="btn secondary">ביטול</button>
+          <button class="btn danger-outline gap-above">מחיקת ההוצאה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+<h2>Settings</h2>
+<div class="row">
+
+  <div>
+    <p class="cap">8 · Settings, opened automatically on first launch (no rate yet), with a welcome line</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>הגדרות</h3>
+        <div class="welcome">ברוכים הבאים! כדי להתחיל, יש להזין את התעריף לשעה.</div>
+        <div class="field"><span class="label">תעריף לשעה (₪)</span><div class="input placeholder" dir="ltr" style="justify-content:flex-end">0.00</div></div>
+        <div class="stack">
+          <button class="btn primary">שמירה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">9 · Settings, opened from "הגדרות": the rate, backup and restore, and the note that the data stays on this device</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>הגדרות</h3>
+        <div class="field"><span class="label">תעריף לשעה (₪)</span><div class="input" dir="ltr" style="justify-content:flex-end">50.00</div></div>
+        <span class="label">גיבוי</span>
+        <div class="note">הנתונים שמורים רק במכשיר הזה. כדאי לשמור קובץ גיבוי פעם בחודש.</div>
+        <div class="stack">
+          <button class="btn secondary">שמירת קובץ גיבוי</button>
+          <button class="btn secondary">שחזור מקובץ גיבוי</button>
+          <button class="btn primary gap-above">שמירה</button>
+          <button class="btn secondary">ביטול</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+<h2>Monthly summary</h2>
+<div class="row">
+
+  <div>
+    <p class="cap">10 · Summary preview, opened from "שליחת סיכום החודש": a full-screen dialog, with the image at the full screen width</p>
+    <div dir="rtl" lang="he" class="phone">
+      <div class="pv-top"><span class="title">סיכום החודש</span><button class="nav">סגירה</button></div>
+      <div class="scroll">
+        <div class="img">
+          <div class="h1">סיכום שעות עבודה</div>
+          <div class="h2">נובמבר 2026</div>
+          <table>
+            <tr><th>תאריך</th><th>שעות</th><th class="num">סה״כ</th></tr>
+            <tr><td>שלישי 3.11</td><td><bdi dir="ltr">14:00-18:30</bdi></td><td class="num">4.5</td></tr>
+            <tr><td>חמישי 5.11</td><td><bdi dir="ltr">07:00-09:00</bdi></td><td class="num">2</td></tr>
+            <tr><td>שלישי 10.11</td><td><bdi dir="ltr">14:00-18:00</bdi></td><td class="num">4</td></tr>
+            <tr><td>חמישי 12.11</td><td><bdi dir="ltr">13:30-19:00</bdi></td><td class="num">5.5</td></tr>
+            <tr><td>שלישי 17.11</td><td><bdi dir="ltr">14:00-18:00</bdi></td><td class="num">4</td></tr>
+            <tr><td>חמישי 19.11</td><td><bdi dir="ltr">07:00-09:30</bdi></td><td class="num">2.5</td></tr>
+            <tr><td>שלישי 24.11</td><td><bdi dir="ltr">14:00-18:30</bdi></td><td class="num">4.5</td></tr>
+            <tr><td>חמישי 26.11</td><td><bdi dir="ltr">13:30-15:30</bdi></td><td class="num">2</td></tr>
+          </table>
+          <table>
+            <tr><th>תאריך</th><th>הוצאה</th><th class="num">סכום</th></tr>
+            <tr><td>5.11</td><td>ארטיק</td><td class="num"><bdi dir="ltr">₪8.00</bdi></td></tr>
+            <tr><td>12.11</td><td>ממתק</td><td class="num"><bdi dir="ltr">₪5.50</bdi></td></tr>
+          </table>
+          <div class="totals">
+            <div class="sr"><span>סה״כ שעות</span><span>29</span></div>
+            <div class="sr"><span>תעריף לשעה</span><span><bdi dir="ltr">₪50.00</bdi></span></div>
+            <div class="sr"><span>שכר עבודה</span><span><bdi dir="ltr">₪1,450.00</bdi></span></div>
+            <div class="sr"><span>הוצאות</span><span><bdi dir="ltr">₪13.50</bdi></span></div>
+            <div class="sr total"><span>סה״כ לתשלום</span><b><bdi dir="ltr">₪1,463.50</bdi></b></div>
+          </div>
+        </div>
+      </div>
+      <div class="pv-bar">
+        <button class="btn accent">שליחה</button>
+        <button class="btn secondary">שמירת התמונה</button>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:8px">This one really scrolls: drag inside the image to reach the totals. The buttons stay in place</p>
+  </div>
+
+  <div>
+    <p class="cap">11 · "שליחת סיכום החודש" in an empty month: a message instead of an empty image</p>
+    <div dir="rtl" lang="he" class="phone scrim">
+      <div class="dlg">
+        <h3>אין מה לשלוח</h3>
+        <p style="margin:0 0 18px">אין ימי עבודה או הוצאות באוקטובר 2026.</p>
+        <button class="btn primary">הבנתי</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="cap" style="margin-top:28px;max-width:560px">12 · The image itself: the PNG the family receives. It isn't a screen in the app. The real image is about 1080px wide, shown here at half that size</p>
+<div class="row">
+  <div dir="rtl" lang="he" class="img-large">
+    <div class="img">
+      <div class="h1">סיכום שעות עבודה</div>
+      <div class="h2">נובמבר 2026</div>
+      <table>
+        <tr><th>תאריך</th><th>שעות</th><th class="num">סה״כ</th></tr>
+        <tr><td>שלישי 3.11</td><td><bdi dir="ltr">14:00-18:30</bdi></td><td class="num">4.5</td></tr>
+        <tr><td>חמישי 5.11</td><td><bdi dir="ltr">07:00-09:00</bdi></td><td class="num">2</td></tr>
+        <tr><td>שלישי 10.11</td><td><bdi dir="ltr">14:00-18:00</bdi></td><td class="num">4</td></tr>
+        <tr><td>חמישי 12.11</td><td><bdi dir="ltr">13:30-19:00</bdi></td><td class="num">5.5</td></tr>
+        <tr><td>שלישי 17.11</td><td><bdi dir="ltr">14:00-18:00</bdi></td><td class="num">4</td></tr>
+        <tr><td>חמישי 19.11</td><td><bdi dir="ltr">07:00-09:30</bdi></td><td class="num">2.5</td></tr>
+        <tr><td>שלישי 24.11</td><td><bdi dir="ltr">14:00-18:30</bdi></td><td class="num">4.5</td></tr>
+        <tr><td>חמישי 26.11</td><td><bdi dir="ltr">13:30-15:30</bdi></td><td class="num">2</td></tr>
+      </table>
+      <table>
+        <tr><th>תאריך</th><th>הוצאה</th><th class="num">סכום</th></tr>
+        <tr><td>5.11</td><td>ארטיק</td><td class="num"><bdi dir="ltr">₪8.00</bdi></td></tr>
+        <tr><td>12.11</td><td>ממתק</td><td class="num"><bdi dir="ltr">₪5.50</bdi></td></tr>
+      </table>
+      <div class="totals">
+        <div class="sr"><span>סה״כ שעות</span><span>29</span></div>
+        <div class="sr"><span>תעריף לשעה</span><span><bdi dir="ltr">₪50.00</bdi></span></div>
+        <div class="sr"><span>שכר עבודה</span><span><bdi dir="ltr">₪1,450.00</bdi></span></div>
+        <div class="sr"><span>הוצאות</span><span><bdi dir="ltr">₪13.50</bdi></span></div>
+        <div class="sr total"><span>סה״כ לתשלום</span><b><bdi dir="ltr">₪1,463.50</bdi></b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
