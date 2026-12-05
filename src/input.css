@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+dialog:not([open]) {
+	display: none;
+}
+
 @theme {
 	--color-page: #f6f4ef;
 	--color-ink: #1d1d1b;

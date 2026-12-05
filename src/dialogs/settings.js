@@ -1,18 +1,37 @@
+import { getHourlyWage, setHourlyWage } from '../storage.js';
+
+const mainView = document.getElementById('main-view');
+
 /** @type HTMLDialogElement */
 const dialog = document.getElementById('settings-dialog');
+const wageInput = document.getElementById('wage-input');
+wageInput.value = getHourlyWage(new Date());
 
-console.log(dialog);
-dialog.showModal();
-const mainView = document.getElementById('main-view');
-// const mainView = document.getElementsByTagName('main')[0];
-mainView.style.visibility = 'hidden';
+const openSettingsDialogButton = document.getElementById('settings-dialog-button');
+openSettingsDialogButton.addEventListener('click', openDialog);
 
-// setTimeout(() => {
-// 	mainView.style.visibility = 'visible';
-// 	dialog.close();
-// 	// dialog.hidden = true;
+const saveWageButton = document.getElementById('save-wage-button');
+saveWageButton.addEventListener('click', (event) => {
+	event.preventDefault();
 
-// 	setTimeout(() => {
-// 		dialog.showModal();
-// 	}, 1000);
-// }, 1000);
+	const wage = parseFloat(wageInput.value);
+	setHourlyWage(wage, new Date());
+
+	closeDialog();
+});
+
+const closeSettingsDialogButton = document.getElementById('close-settings-dialog');
+closeSettingsDialogButton.addEventListener('click', (event) => {
+	event.preventDefault();
+	closeDialog();
+});
+
+function openDialog() {
+	dialog.showModal();
+	mainView.style.visibility = 'hidden';
+}
+
+function closeDialog() {
+	dialog.close();
+	mainView.style.visibility = 'visible';
+}

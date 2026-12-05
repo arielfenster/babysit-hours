@@ -120,7 +120,7 @@
 				</div>
 				<div class="flex flex-col gap-2">
 					<button id="send-monthly-summary-button" class="btn btn-accent">שליחת סיכום החודש</button>
-					<button id="settings-button" class="underline cursor-pointer">הגדרות</button>
+					<button id="settings-dialog-button" class="underline cursor-pointer">הגדרות</button>
 				</div>
 			</div>
 
@@ -131,11 +131,14 @@
 		<dialog id="settings-dialog" class="phone-view my-auto backdrop:bg-black/75 bg-page">
 			<div class="flex flex-col gap-4 p-4 items-stretch justify-center w-full">
 				<h1 class="text-2xl font-semibold">הגדרות</h1>
-				<div class="flex flex-col gap-2 items-start">
+				<form class="flex flex-col gap-4 items-start">
 					<label for="wage-input" class="text-xl" dir="ltr">(&#8362;) תעריף לשעה</label>
-					<input id="wage-input" class="card" placeholder="0.00" />
-				</div>
-				<button class="btn btn-primary w-full">שמירה</button>
+					<input id="wage-input" class="card" />
+					<div class="flex w-full gap-8 justify-between">
+						<button id="save-wage-button" class="btn btn-primary w-full">שמירה</button>
+						<button id="close-settings-dialog" class="btn btn-secondary w-full">ביטול</button>
+					</div>
+				</form>
 			</div>
 		</dialog>
 	</body>
