@@ -1,5 +1,5 @@
 import { getHourlyWage, setHourlyWage } from '../storage.js';
-import { openDialog, closeDialog } from './index.js';
+import { openDialog, closeDialog } from './utils.js';
 
 /** @type HTMLDialogElement */
 const dialog = document.getElementById('settings-dialog');

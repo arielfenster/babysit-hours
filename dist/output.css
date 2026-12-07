@@ -199,9 +199,6 @@
   .static {
     position: static;
   }
-  .my-auto {
-    margin-block: auto;
-  }
   .block {
     display: block;
   }
@@ -213,9 +210,6 @@
   }
   .table {
     display: table;
-  }
-  .h-8 {
-    height: calc(var(--spacing) * 8);
   }
   .h-12 {
     height: calc(var(--spacing) * 12);
@@ -363,6 +357,9 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .text-accent {
+    color: var(--color-accent);
+  }
   .text-danger {
     color: var(--color-danger);
   }
@@ -379,12 +376,6 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
-  .backdrop\:bg-black\/75::backdrop {
-    background-color: color-mix(in srgb, #000 75%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
-    }
-  }
 }
 dialog:not([open]) {
   display: none;
@@ -399,6 +390,16 @@ dialog:not([open]) {
     border-radius: var(--radius-2xl);
     border-style: var(--tw-border-style);
     border-width: 2px;
+  }
+  .dialog {
+    margin-block: auto;
+    background-color: var(--color-page);
+    &::backdrop {
+      background-color: color-mix(in srgb, #000 75%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
+      }
+    }
   }
   .card {
     width: 100%;

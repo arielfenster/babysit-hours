@@ -20,6 +20,10 @@ dialog:not([open]) {
 	.phone-view {
 		@apply mx-auto w-sm rounded-2xl border-2 flex flex-col overflow-y-hidden;
 	}
+	
+	.dialog {
+		@apply my-auto backdrop:bg-black/75 bg-page;
+	}
 
 	.card {
 		@apply w-full rounded-lg shadow-md bg-white border-line border p-3;

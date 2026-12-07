@@ -126,9 +126,59 @@
 
 			<!-- Dialogs -->
 
+			<!-- Work day dialog -->
+			<dialog id="work-day-dialog" class="phone-view dialog">
+				<div class="flex flex-col gap-4 p-4 items-stretch w-full">
+					<h1 class="text-2xl font-semibold">יום עבודה</h1>
+					<div class="flex flex-col gap-1">
+						<label for="date-input" class="text-xl">תאריך</label>
+						<input type="date" id="date-input" class="card" />
+					</div>
+					<div class="flex flex-col gap-1">
+						<label for="start-time-input" class="text-xl">שעת התחלה</label>
+						<div class="flex justify-between h-12 gap-4">
+							<button
+								id="increase-start-time-button"
+								class="btn btn-secondary w-1/4 text-xl font-bold flex items-center justify-center"
+							>
+								+
+							</button>
+							<input type="time" id="start-time-input" class="card text-xl" />
+							<button
+								id="decrease-start-time-button"
+								class="btn btn-secondary w-1/4 text-xl font-bold flex items-center justify-center"
+							>
+								-
+							</button>
+						</div>
+					</div>
+					<div class="flex flex-col gap-1">
+						<label for="end-time-input" class="text-xl">שעת סיום</label>
+						<div class="flex justify-between h-12 gap-4">
+							<button
+								id="increase-end-time-button"
+								class="btn btn-secondary w-1/4 text-xl font-bold flex items-center justify-center"
+							>
+								+
+							</button>
+							<input type="time" id="end-time-input" class="card text-xl" />
+							<button
+								id="decrease-end-time-button"
+								class="btn btn-secondary w-1/4 text-xl font-bold flex items-center justify-center"
+							>
+								-
+							</button>
+						</div>
+						<span id="work-day-error-text" class="hidden text-accent text-xl font-semibold"></span>
+					</div>
+					<button id="save-working-day-button" class="btn btn-primary w-full">שמירה</button>
+					<button id="close-work-day-dialog-button" class="btn btn-secondary w-full">ביטול</button>
+				</div>
+			</dialog>
+
 			<!-- Settings dialog -->
 		</main>
-		<dialog id="settings-dialog" class="phone-view my-auto backdrop:bg-black/75 bg-page">
+		<dialog id="settings-dialog" class="phone-view dialog">
 			<div class="flex flex-col gap-4 p-4 items-stretch justify-center w-full">
 				<h1 class="text-2xl font-semibold">הגדרות</h1>
 				<form class="flex flex-col gap-4 items-start">

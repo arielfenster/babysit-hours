@@ -1,26 +1,3 @@
-/**
- * @typedef {Object} MonthData
- * @property {number} wage
- * @property {WorkingDay[]} days
- * @property {number} totalHours
- * @property {Expense[]} expenses
- *
- */
-
-/**
- * @typedef {Object} WorkingDay
- * @property {string} day
- * @property {string} date
- * @property {number} hours
- */
-
-/**
- * @typedef {Object} Expense
- * @property {string} description
- * @property {string} date
- * @property {number} cost
- */
-
 import { getDateKey } from './dates.js';
 
 const KEY_PREFIX = 'babysit_hours_';
@@ -40,7 +17,7 @@ function saveData(key, value) {
 
 /**
  * @param {Date} date
- * @return {MonthData}
+ * @return {import('./types.js').MonthData}
  */
 export function loadDataForMonth(date) {
 	const key = getDateKey(date);
@@ -61,4 +38,22 @@ export function setHourlyWage(wage, date) {
 export function getHourlyWage(date = new Date()) {
 	const data = loadDataForMonth(date);
 	return data.wage ?? 0;
+}
+
+/**
+ *
+ * @param {import('./types.js').WorkingDay} workDay
+ */
+export function addWorkDay(workDay) {
+	const date = new Date(workDay.date);
+	const data = loadDataForMonth(date);
+
+	data.days = data.days || [];
+	data.days.push(workDay);
+	data.days.sort((a, b) => a.date.localeCompare(b.date));
+
+	data.totalHours = data.totalHours || 0;
+	data.totalHours += workDay.hours;
+
+	saveData(getDateKey(date), data);
 }
